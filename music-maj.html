@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mettre Music à jour</title>
+<style>body{font:1.1rem/1.5 system-ui,sans-serif;margin:2rem;max-width:30rem}a{display:inline-block;padding:.8rem 1.2rem;border:1px solid;border-radius:2rem;color:inherit}</style>
+</head>
+<body>
+<p id="etat">Mise à jour de Music…</p>
+<p><a id="ouvrir" href="music/" hidden>Ouvrir Music</a></p>
+<script>
+// Hors du dossier music/, donc jamais servie par sa copie gardée. Efface cette copie, pas la progression.
+;(async () => {
+  const etat = document.getElementById('etat')
+  try {
+    const scope = new URL('music/', location.href).href
+    for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope === scope) await r.unregister()
+    for (const nom of await caches.keys()) if (nom.startsWith('formes-')) await caches.delete(nom)
+    etat.textContent = 'C’est fait. Ta progression n’a pas bougé.'
+    const ouvrir = document.getElementById('ouvrir')
+    ouvrir.href = 'music/?maj=' + Date.now()
+    ouvrir.hidden = false
+  } catch {
+    etat.textContent = 'La mise à jour n’a pas marché. Ouvre cette page dans Chrome, avec du réseau.'
+  }
+})()
+</script>
+</body>
+</html>
