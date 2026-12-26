@@ -3,7 +3,7 @@
  "name": "Music",
  "short_name": "Music",
  "lang": "fr",
- "start_url": "./ouvrir.html",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#e9ece2",
