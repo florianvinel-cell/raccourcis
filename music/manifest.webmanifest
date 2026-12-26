@@ -1,0 +1,37 @@
+{
+ "id": "./",
+ "name": "Music",
+ "short_name": "Music",
+ "lang": "fr",
+ "start_url": "./ouvrir.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#e9ece2",
+ "theme_color": "#e9ece2",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
